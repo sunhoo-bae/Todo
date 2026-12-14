@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오늘의 할 일 - 투두리스트</title>
+  <title>오늘할일</title>
+  <meta name="application-name" content="오늘할일" />
+  <meta name="apple-mobile-web-app-title" content="오늘할일" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Cpath d='M26 52 L43 69 L75 33' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
   <style>
     :root {
       --bg: #f4f6fb;
@@ -327,7 +334,7 @@
       <div class="header-top">
         <div>
           <p class="date-text" id="todayDate"></p>
-          <h1 class="title">오늘의 할 일</h1>
+          <h1 class="title">오늘할일</h1>
         </div>
         <div class="header-actions">
           <button type="button" class="icon-btn" id="syncBtn" title="지금 동기화">🔄</button>
@@ -448,7 +455,6 @@
       syncStatusEl.textContent = text;
     }
 
-    // 한글 깨짐 방지 UTF-8 <-> Base64 변환
     function encodeBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = "";
