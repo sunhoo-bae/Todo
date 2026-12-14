@@ -13,7 +13,6 @@
       --border: #e2e8f0;
       --primary: #4f46e5;
       --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
       --important: #e11d48;
       --important-soft: #ffe4e6;
       --normal: #0284c7;
@@ -23,11 +22,7 @@
       --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -51,7 +46,7 @@
     }
 
     .header {
-      padding: 28px 28px 22px;
+      padding: 24px 28px 22px;
       background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
       color: #ffffff;
     }
@@ -61,75 +56,61 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .date-text {
-      font-size: 0.9rem;
-      opacity: 0.9;
-      margin-bottom: 4px;
-    }
+    .date-text { font-size: 0.88rem; opacity: 0.9; margin-bottom: 4px; }
+    .title { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
 
-    .title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
 
-    .remaining-badge {
+    .icon-btn {
       background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .progress-wrap {
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .progress-info {
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .status-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      opacity: 0.95;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
     }
 
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.25);
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
       border-radius: 999px;
-      overflow: hidden;
+      font-weight: 500;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
+    .remaining-badge { font-weight: 600; opacity: 0.95; }
 
-    .body {
-      padding: 24px 28px 20px;
-    }
+    .progress-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.82rem; opacity: 0.95; }
+    .progress-bar { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
 
-    .input-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    .body { padding: 24px 28px 20px; }
 
-    .input-row {
-      display: flex;
-      gap: 8px;
-    }
+    .input-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .input-row { display: flex; gap: 8px; }
 
     .todo-input {
       flex: 1;
@@ -156,25 +137,12 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
       white-space: nowrap;
     }
 
-    .add-btn:hover {
-      background: var(--primary-hover);
-    }
+    .add-btn:hover { background: var(--primary-hover); }
 
-    .add-btn:active {
-      transform: scale(0.98);
-    }
-
-    .priority-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .priority-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
 
     .priority-btn {
       padding: 5px 12px;
@@ -185,29 +153,12 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .priority-btn.active-normal {
-      border-color: var(--normal);
-      background: var(--normal-soft);
-      color: var(--normal);
-    }
+    .priority-btn.active-normal { border-color: var(--normal); background: var(--normal-soft); color: var(--normal); }
+    .priority-btn.active-important { border-color: var(--important); background: var(--important-soft); color: var(--important); }
 
-    .priority-btn.active-important {
-      border-color: var(--important);
-      background: var(--important-soft);
-      color: var(--important);
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-    }
+    .filters { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 18px; }
 
     .filter-tab {
       flex: 1;
@@ -219,24 +170,11 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .filter-tab.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-    }
+    .filter-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); }
 
-    .todo-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 360px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
+    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
 
     .todo-item {
       display: flex;
@@ -246,18 +184,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       background: #ffffff;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
-    .todo-item:hover {
-      border-color: #cbd5e1;
-      background: #fafbff;
-    }
-
-    .todo-item.completed {
-      background: #f8fafc;
-      opacity: 0.78;
-    }
+    .todo-item.completed { background: #f8fafc; opacity: 0.78; }
 
     .check-btn {
       width: 22px;
@@ -270,55 +199,20 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.2s;
       color: transparent;
       font-size: 13px;
       font-weight: 700;
     }
 
-    .todo-item.completed .check-btn {
-      background: var(--success);
-      border-color: var(--success);
-      color: #ffffff;
-    }
+    .todo-item.completed .check-btn { background: var(--success); border-color: var(--success); color: #ffffff; }
 
-    .todo-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .todo-content { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .todo-text { font-size: 0.95rem; line-height: 1.4; word-break: break-word; }
+    .todo-item.completed .todo-text { text-decoration: line-through; color: var(--muted); }
 
-    .todo-text {
-      font-size: 0.95rem;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .todo-item.completed .todo-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .badge-normal {
-      background: var(--normal-soft);
-      color: var(--normal);
-    }
-
-    .badge-important {
-      background: var(--important-soft);
-      color: var(--important);
-    }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+    .badge-normal { background: var(--normal-soft); color: var(--normal); }
+    .badge-important { background: var(--important-soft); color: var(--important); }
 
     .delete-btn {
       background: transparent;
@@ -329,14 +223,10 @@
       padding: 4px 6px;
       border-radius: 8px;
       cursor: pointer;
-      transition: color 0.2s, background 0.2s;
       flex-shrink: 0;
     }
 
-    .delete-btn:hover {
-      color: var(--important);
-      background: var(--important-soft);
-    }
+    .delete-btn:hover { color: var(--important); background: var(--important-soft); }
 
     .empty-state {
       text-align: center;
@@ -366,31 +256,68 @@
       cursor: pointer;
       padding: 6px 10px;
       border-radius: 8px;
-      transition: all 0.2s;
     }
 
-    .clear-btn:hover:not(:disabled) {
-      color: var(--important);
-      background: var(--important-soft);
+    .clear-btn:hover:not(:disabled) { color: var(--important); background: var(--important-soft); }
+    .clear-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
 
-    .clear-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
     }
+
+    .modal h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+
+    .repo-info {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .btn-secondary { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .btn-danger { padding: 9px 14px; border-radius: 10px; border: none; background: var(--important-soft); color: var(--important); font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-right: auto; }
+    .btn-primary { padding: 9px 16px; border-radius: 10px; border: none; background: var(--primary); color: #ffffff; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
 
     @media (max-width: 480px) {
-      .header, .body {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-      .footer {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-      .title {
-        font-size: 1.35rem;
-      }
+      .header, .body, .footer { padding-left: 20px; padding-right: 20px; }
+      .title { font-size: 1.35rem; }
     }
   </style>
 </head>
@@ -402,8 +329,17 @@
           <p class="date-text" id="todayDate"></p>
           <h1 class="title">오늘의 할 일</h1>
         </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="syncBtn" title="지금 동기화">🔄</button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="GitHub 토큰 설정">⚙️</button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="sync-badge" id="syncStatus">로컬 모드</span>
         <span class="remaining-badge" id="remainingBadge">남은 할 일 0개</span>
       </div>
+
       <div class="progress-wrap">
         <div class="progress-info">
           <span>진행률</span>
@@ -449,14 +385,42 @@
     </footer>
   </main>
 
+  <!-- GitHub 토큰 설정 모달 -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>GitHub 저장소 DB 연결</h2>
+      <p>토큰은 이 기기의 브라우저에만 저장됩니다. 아이폰·맥북·아이패드에서 동일한 토큰을 입력하면 자동으로 동기화됩니다.</p>
+      <div class="repo-info">
+        <strong>연결 대상:</strong> sunhoo-bae/Todo (todos.json)
+      </div>
+      <div class="field">
+        <label for="tokenInput">GitHub Personal Access Token</label>
+        <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxx 또는 github_pat_..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" id="disconnectBtn">연결 해제</button>
+        <button type="button" class="btn-secondary" id="closeModalBtn">취소</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">저장 및 동기화</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "modern_korean_todo_v1";
+    const REPO_OWNER = "sunhoo-bae";
+    const REPO_NAME = "Todo";
+    const FILE_PATH = "todos.json";
+    const API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+
+    const STORAGE_KEY = "sunhoo_todo_local_v1";
+    const TOKEN_KEY = "sunhoo_todo_gh_token";
 
     let todos = [];
+    let currentSha = null;
     let currentFilter = "all";
     let selectedPriority = "normal";
 
     const todayDateEl = document.getElementById("todayDate");
+    const syncStatusEl = document.getElementById("syncStatus");
     const remainingBadgeEl = document.getElementById("remainingBadge");
     const progressPercentEl = document.getElementById("progressPercent");
     const progressFillEl = document.getElementById("progressFill");
@@ -468,18 +432,47 @@
     const priorityBtns = document.querySelectorAll(".priority-btn");
     const filterTabs = document.querySelectorAll(".filter-tab");
 
+    const syncBtn = document.getElementById("syncBtn");
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsModal = document.getElementById("settingsModal");
+    const tokenInput = document.getElementById("tokenInput");
+    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const disconnectBtn = document.getElementById("disconnectBtn");
+
+    function getToken() {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    function setSyncStatus(text) {
+      syncStatusEl.textContent = text;
+    }
+
+    // 한글 깨짐 방지 UTF-8 <-> Base64 변환
+    function encodeBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary);
+    }
+
+    function decodeBase64(base64) {
+      const binary = atob(base64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
     function renderDate() {
       const now = new Date();
-      const formatted = new Intl.DateTimeFormat("ko-KR", {
+      todayDateEl.textContent = new Intl.DateTimeFormat("ko-KR", {
         year: "numeric",
         month: "long",
         day: "numeric",
         weekday: "long"
       }).format(now);
-      todayDateEl.textContent = formatted;
     }
 
-    function loadTodos() {
+    function loadLocalTodos() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         todos = saved ? JSON.parse(saved) : [];
@@ -488,8 +481,87 @@
       }
     }
 
-    function saveTodos() {
+    function saveLocalTodos() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    }
+
+    async function pullFromGitHub() {
+      const token = getToken();
+      if (!token) {
+        setSyncStatus("로컬 모드 (⚙️ 토큰 입력)");
+        return;
+      }
+
+      setSyncStatus("불러오는 중...");
+      try {
+        const res = await fetch(`${API_URL}?t=${Date.now()}`, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+
+        if (res.status === 404) {
+          currentSha = null;
+          setSyncStatus("연결됨 (첫 저장 시 DB 생성)");
+          return;
+        }
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        currentSha = data.sha;
+        const decoded = decodeBase64(data.content);
+        todos = JSON.parse(decoded);
+        saveLocalTodos();
+        renderTodos();
+        setSyncStatus("GitHub 동기화 완료");
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("동기화 오류 (토큰 확인)");
+      }
+    }
+
+    async function pushToGitHub() {
+      saveLocalTodos();
+      const token = getToken();
+      if (!token) return;
+
+      setSyncStatus("저장 중...");
+      try {
+        const body = {
+          message: "Update todos.json",
+          content: encodeBase64(JSON.stringify(todos, null, 2))
+        };
+        if (currentSha) {
+          body.sha = currentSha;
+        }
+
+        const res = await fetch(API_URL, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (res.status === 409) {
+          setSyncStatus("충돌 발생 - 🔄 눌러 새로고침");
+          return;
+        }
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        currentSha = data.content.sha;
+        setSyncStatus("GitHub 저장 완료");
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("저장 실패 (토큰/권한 확인)");
+      }
     }
 
     function updateDashboard() {
@@ -577,20 +649,20 @@
         priority: selectedPriority,
         completed: false
       });
-      saveTodos();
       renderTodos();
+      pushToGitHub();
     }
 
     function toggleTodo(id) {
       todos = todos.map(t => (t.id === id ? { ...t, completed: !t.completed } : t));
-      saveTodos();
       renderTodos();
+      pushToGitHub();
     }
 
     function deleteTodo(id) {
       todos = todos.filter(t => t.id !== id);
-      saveTodos();
       renderTodos();
+      pushToGitHub();
     }
 
     todoForm.addEventListener("submit", e => {
@@ -603,9 +675,7 @@
     priorityBtns.forEach(btn => {
       btn.addEventListener("click", () => {
         selectedPriority = btn.dataset.priority;
-        priorityBtns.forEach(b => {
-          b.classList.remove("active-normal", "active-important");
-        });
+        priorityBtns.forEach(b => b.classList.remove("active-normal", "active-important"));
         btn.classList.add(selectedPriority === "important" ? "active-important" : "active-normal");
       });
     });
@@ -621,13 +691,48 @@
 
     clearCompletedBtn.addEventListener("click", () => {
       todos = todos.filter(t => !t.completed);
-      saveTodos();
       renderTodos();
+      pushToGitHub();
+    });
+
+    syncBtn.addEventListener("click", () => pullFromGitHub());
+
+    settingsBtn.addEventListener("click", () => {
+      tokenInput.value = getToken();
+      settingsModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    settingsModal.addEventListener("click", e => {
+      if (e.target === settingsModal) settingsModal.classList.remove("open");
+    });
+
+    saveSettingsBtn.addEventListener("click", async () => {
+      const token = tokenInput.value.trim();
+      if (!token) {
+        alert("GitHub 토큰을 입력해 주세요.");
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, token);
+      settingsModal.classList.remove("open");
+      await pullFromGitHub();
+    });
+
+    disconnectBtn.addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      tokenInput.value = "";
+      currentSha = null;
+      settingsModal.classList.remove("open");
+      setSyncStatus("로컬 모드 (⚙️ 토큰 입력)");
     });
 
     renderDate();
-    loadTodos();
+    loadLocalTodos();
     renderTodos();
+    pullFromGitHub();
   </script>
 </body>
 </html>
